@@ -1,0 +1,25 @@
+<h3 id="investments-title">Seus Investimentos:</h3>
+
+<div class="graph-box" role="img" aria-labelledby="investments-title" aria-describedby="investments-desc">
+  <ngx-charts-bar-horizontal
+    [view]="view"
+    [scheme]="'ocean'"
+    [gradient]="true"
+    [results]="resultados"
+    [xAxis]="true"
+    [yAxis]="true"
+    [showXAxisLabel]="true"
+    [showGridLines]="false"
+    [showDataLabel]="true">
+  </ngx-charts-bar-horizontal>
+  <p id="investments-desc" class="sr-only">
+    Gráfico mostrando a distribuição dos seus investimentos por tipo e valor aplicado.
+  </p>
+</div>
+
+<h4>
+    Total Aplicado:
+    <span class="total-investments" aria-label="Total aplicado em reais">
+      {{ totalInvestimentos | currency:'BRL':'symbol':'1.2-2':'pt-BR'}}
+    </span>
+  </h4>

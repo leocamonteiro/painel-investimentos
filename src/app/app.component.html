@@ -1,0 +1,29 @@
+<!-- Cabeçalho -->
+<dsc-header
+  [accessModifier]="'externo'"
+  [accessLevel]="'confidencial'"
+  [accessLevelDescription]="'#EXTERNO.CONFIDENCIAL'"
+  [label]="'Painel de Investimentos'"
+  [brandFull]="false"
+  [headerButtons]="showButtons() ? [{icon: 'dashboard', label: 'Dashboard'},{icon: 'list', label: 'Produtos'},{icon: 'calculate', label: 'Simular'},{icon: 'logout', label: 'Logout'}] : []"
+  [buttonClickHandlers]="buttonClickHandlers"
+  role="banner"
+  aria-label="Cabeçalho do Painel de Investimentos">
+</dsc-header>
+
+<!-- Conteúdo principal -->
+<main class="main-box" role="main" aria-labelledby="main-content-title">
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Rodapé -->
+<dsc-footer
+  [theme]="'highlight'"
+  [model]="'model1'"
+  [showLogo]="true"
+  [showSigla]="true"
+  [brandFull]="true"
+  [version]="'0.1'"
+  role="contentinfo"
+  aria-label="Rodapé com informações institucionais e versão do sistema">
+</dsc-footer>

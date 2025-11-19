@@ -1,0 +1,30 @@
+<h3 id="risk-profile-title">Perfil de Risco</h3>
+
+<div role="region" aria-labelledby="risk-profile-title" aria-describedby="risk-profile-desc">
+  <p id="risk-profile-desc" class="sr-only">
+    Informações sobre o perfil de risco do cliente, incluindo tipo, descrição e pontuação.
+  </p>
+
+  <p>
+    <span class="bold">Perfil: </span>
+    <span class="bold" [style.color]="perfilCliente.perfil | profileRiskColor" aria-label="Perfil de risco">
+      {{ perfilCliente.perfil }}
+    </span>
+  </p>
+
+  <p>
+    <span class="bold">Descrição: </span>
+    <span aria-label="Descrição do perfil">{{ perfilCliente.descricao }}</span>
+  </p>
+
+  <p>
+    <span class="bold">Pontuação de risco: </span>
+    <span aria-label="Pontuação do perfil">{{ perfilCliente.pontuacao }}</span>
+  </p>
+
+  <!-- Componente de produtos recomendados com descrição -->
+  <app-recommended-products
+    [riscoPerfil]="perfilCliente.perfil"
+    aria-label="Lista de produtos recomendados para este perfil">
+  </app-recommended-products>
+</div>

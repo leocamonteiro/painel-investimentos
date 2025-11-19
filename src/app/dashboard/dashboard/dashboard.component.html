@@ -1,0 +1,21 @@
+<main aria-labelledby="dashboard-title">
+    <h1 id="dashboard-title">Dashboard</h1>
+  
+    <div class="main-box">
+      @if (clientId) {
+        <h2 id="welcome-msg">Olá, {{ nome }}!</h2>
+  
+        <div class="box" role="region" aria-labelledby="chart-title">
+          <h3 id="chart-title">Gráfico de Investimentos</h3>
+          <app-investment-chart [clientId]="clientId"></app-investment-chart>
+        </div>
+  
+        <div class="box" role="region" aria-labelledby="risk-title">
+          <app-risk-profile [clientId]="clientId"></app-risk-profile>
+        </div>
+      }
+      @else {
+        <h2 aria-live="polite">Você não efetuou o login.</h2>
+      }
+    </div>
+</main>

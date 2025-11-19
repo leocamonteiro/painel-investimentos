@@ -1,0 +1,11 @@
+.main-box{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.box{
+    padding: 10px;
+    border: 2px solid rgb(230, 230, 230);
+    border-radius: 8px;
+}
