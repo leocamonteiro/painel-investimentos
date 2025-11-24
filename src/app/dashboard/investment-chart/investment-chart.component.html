@@ -1,0 +1,47 @@
+<div class="box">
+  <h3 id="investments-title">
+    Seus Investimentos - {{ hoje | date:'dd/MM/yyyy':'pt-BR' }}:
+  </h3>
+
+  @if (loading) {
+    <div class="loading-box">
+      <p>Carregando gráfico...</p>
+      <div class="spinner"></div>
+    </div>
+  }
+
+  @if(!loading && resultados.length > 0){
+    <div class="investment-totals">
+      <h4>Totais por Investimento:</h4>
+      <ul>
+        @for (item of resultados; track item.name) {
+          <li>
+            <span class="investment-label">{{ item.name }}:</span>
+            {{ item.total | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="graph-box">
+      <canvas baseChart
+        [data]="chartData"
+        [options]="chartOptions"
+        [type]="'line'">
+      </canvas>
+    </div>
+  }
+
+  @if(!loading && resultados.length === 0){
+    <div>
+      <p>Nenhum investimento encontrado para exibir.</p>
+    </div>
+  }
+
+  <h4>
+    Total Aplicado:
+    <span class="total-investments" aria-label="Total aplicado em reais">
+      {{ totalInvestimentos | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+    </span>
+  </h4>
+</div>

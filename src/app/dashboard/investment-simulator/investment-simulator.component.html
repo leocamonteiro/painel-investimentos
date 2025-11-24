@@ -1,0 +1,52 @@
+<main aria-labelledby="simulate-title">
+  <h1 id="simulate-title">Simular Investimento</h1>
+
+  <div class="box">
+    <form [formGroup]="simulatorForm" (ngSubmit)="onSimulate()" role="form" aria-labelledby="simulate-title">
+      <dsc-select
+        [label]="'Produto'"
+        [options]="opcoesProdutos"
+        formControlName="type"
+        aria-label="Selecione o produto para simulação">
+      </dsc-select>
+
+      <dsc-input-currency
+        [label]="'Valor'"
+        formControlName="valor"
+        aria-label="Informe o valor do investimento">
+      </dsc-input-currency>
+
+      <dsc-input-currency
+        [label]="'Prazo'"
+        [prefix]="''"
+        [suffix]="' meses'"
+        [precision]="0"
+        [max]="200"
+        formControlName="term"
+        aria-label="Informe o prazo em meses">
+      </dsc-input-currency>
+
+      <dsc-button
+        [label]="'Simular'"
+        [type]="'submit'"
+        aria-label="Clique para simular investimento">
+      </dsc-button>
+    </form>
+  </div>
+
+  @if(simulacaoResultado){
+    <div class="box" role="region" aria-live="polite" aria-labelledby="result-title">
+      <h3 id="result-title">Resultado da Simulação</h3>
+      <p><span>Produto:</span> {{ simulacaoResultado.produto }}</p>
+      <p><span>Tipo:</span> {{ simulacaoResultado.tipo }}</p>
+      <p><span>Valor Inicial:</span> {{ simulacaoResultado.valorInicial | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</p>
+      <p><span>Valor Final:</span> {{ simulacaoResultado.valorFinal | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</p>
+      <p><span>Detalhes:</span> {{ simulacaoResultado.detalhes }}</p>
+  
+      <dsc-table
+        [data]="simulacaoResultado.evolucao"
+        [columns]="colunas"
+        aria-label="Tabela com evolução mensal do investimento">
+      </dsc-table>
+    </div>
+  }

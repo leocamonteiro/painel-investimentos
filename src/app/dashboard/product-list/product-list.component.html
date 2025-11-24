@@ -1,0 +1,17 @@
+<h1 id="products-title">Lista de Produtos</h1>
+
+<dsc-table
+  [columns]="colunas"
+  [data]="listaProdutos"
+  [paginator]="false"
+  [emptyMessageData]="'Nenhum dado foi encontrado.'"
+  role="table"
+  aria-labelledby="products-title"
+  aria-label="Tabela com lista de produtos recomendados">
+</dsc-table>
+
+<ng-template #dataEdit>
+  <a href="/investment-simulator" aria-label="Adicionar produto">
+    <mat-icon aria-hidden="true">{{ 'add' }}</mat-icon>
+  </a>
+</ng-template>

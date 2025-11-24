@@ -1,0 +1,25 @@
+<h1 id="login-title">Login</h1>
+<h2 id="login-subtitle">Bem-vindo ao Painel de Investimentos CAIXA, faça o login para consultar seus investimentos.</h2>
+
+<div class="box">
+  <form [formGroup]="loginForm" (ngSubmit)="onLogin()" role="form" aria-labelledby="login-title login-subtitle">
+    <dsc-input
+      [label]="'Usuário'"
+      formControlName="email"
+      aria-label="Digite seu usuário">
+    </dsc-input>
+
+    <dsc-input
+      [label]="'Senha'"
+      [type]="'password'"
+      formControlName="senha"
+      aria-label="Digite sua senha">
+    </dsc-input>
+
+    <dsc-button
+      [label]="'Entrar'"
+      [type]="'submit'"
+      aria-label="Entrar no painel">
+    </dsc-button>
+  </form>
+</div>
